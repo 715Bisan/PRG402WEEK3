@@ -1,0 +1,142 @@
+<!-- 
+
+    Name: Bishan Niroula
+
+-->
+<!--
+    It is a basic web page that can be used to manage daily tasks on a mobile phone.
+    You are able to add tasks and view them in a list and delete them.
+    I have implemented jQuery as asked in the assignment to manage the functionality.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner App</title>
+    <style>
+        body {
+            font-family: 'Verdana', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        #top-input{
+          display:flex;
+          gap:5px;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #000000;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            border: none;
+            background-color: #000000;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        li button {
+            padding: 5px 8px;
+            background-color: #000000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 400px) {
+            input[type="text"] { width: 60%; }
+            button { width: 35%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Daily Planner</h1>
+        
+        <div id="top-input">
+          <input type="text" id="taskInput" placeholder="Enter a task...">
+          <button id="addBtn">Add Task</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <!-- Adding jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script>
+        /* jQuery code to handle task addition and deletion */
+        $(document).ready(function() {
+            // Function to add a task
+            $('#addBtn').click(function() {
+                let task = $('#taskInput').val().trim(); // get input value
+
+                if(task !== "") {
+                    // create new list item
+                    let li = $('<li></li>').text(task); 
+                    // create delete button for each task
+                    let deleteBtn = $('<button>Delete</button>'); 
+
+                    // remove task when delete button is clicked
+                    deleteBtn.click(function() { li.remove(); });
+
+                    // add delete button to task item
+                    li.append(deleteBtn);
+                    // add the task to the list
+                    $('#taskList').append(li);
+                    // clear input box
+                    $('#taskInput').val('');
+                } else {
+                    alert("Please enter a task!"); // show alert if input is empty
+                }
+            });
+
+            // Add task by pressing Enter key
+            $('#taskInput').keypress(function(e) {
+                if(e.which == 13) { $('#addBtn').click(); }
+            });
+        });
+    </script>
+</body>
+</html>
